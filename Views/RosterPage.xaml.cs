@@ -7,7 +7,6 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage.Pickers;
 using WinRT.Interop;
 using WishWinUI.Core;
@@ -472,95 +471,6 @@ public sealed partial class RosterPage : Page
             : $"名单没有变化，本期 UP 保持不变{notice}");
     }
 
-    /// <summary>把当前名单随机分成 N 组，结果可复制走。</summary>
-    private async void GroupSplit_Click(object sender, RoutedEventArgs e)
-    {
-        var names = HostApp.Settings.ActiveNames;
-        if (names.Count < 2)
-        {
-            Host.ShowToast("名单太少，先在上面加几个人吧", error: true);
-            return;
-        }
-
-        var countBox = new TextBox
-        {
-            Text = "4",
-            Header = $"要分成几组？（当前 {names.Count} 人）",
-        };
-
-        var content = new ScrollViewer
-        {
-            MaxHeight = 320,
-            Content = new StackPanel
-            {
-                Spacing = 12,
-                Children = { countBox }
-            }
-        };
-
-        var dialog = new ContentDialog
-        {
-            Title = "随机分组",
-            Content = content,
-            PrimaryButtonText = "分组",
-            CloseButtonText = "取消",
-            DefaultButton = ContentDialogButton.Primary,
-            XamlRoot = XamlRoot,
-        };
-
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
-
-        if (!int.TryParse(countBox.Text.Trim(), out int groups) || groups < 2 || groups > 50)
-        {
-            Host.ShowToast("组数请填 2 到 50 之间", error: true);
-            return;
-        }
-
-        // 洗牌后按顺序切分，保证每组人数尽量平均
-        var shuffled = names.ToList();
-        CharacterPool.Shuffle(shuffled);
-
-        var buckets = Enumerable.Range(0, groups).Select(_ => new List<string>()).ToList();
-        for (int i = 0; i < shuffled.Count; i++)
-        {
-            buckets[i % groups].Add(shuffled[i]);
-        }
-
-        var sb = new System.Text.StringBuilder();
-        for (int g = 0; g < groups; g++)
-        {
-            sb.AppendLine($"第 {g + 1} 组（{buckets[g].Count} 人）");
-            sb.AppendLine(string.Join("、", buckets[g]));
-            sb.AppendLine();
-        }
-        string result = sb.ToString().TrimEnd();
-
-        var resultBox = new TextBlock
-        {
-            Text = result,
-            TextWrapping = TextWrapping.Wrap,
-            IsTextSelectionEnabled = true,
-            FontSize = 13,
-        };
-
-        var resultDialog = new ContentDialog
-        {
-            Title = $"已分成 {groups} 组",
-            Content = new ScrollViewer { MaxHeight = 420, Content = resultBox },
-            PrimaryButtonText = "复制结果",
-            CloseButtonText = "关闭",
-            DefaultButton = ContentDialogButton.Primary,
-            XamlRoot = XamlRoot,
-        };
-
-        if (await resultDialog.ShowAsync() == ContentDialogResult.Primary)
-        {
-            var package = new DataPackage();
-            package.SetText(result);
-            Clipboard.SetContent(package);
-            Host.ShowToast("分组结果已复制到剪贴板");
-        }
-    }
     private async void Import_Click(object sender, RoutedEventArgs e)
     {
         var picker = new FileOpenPicker();

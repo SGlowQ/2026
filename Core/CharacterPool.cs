@@ -1,14 +1,13 @@
 namespace WishWinUI.Core;
 
 /// <summary>
-/// 角色池：把名单按 五星:四星:三星 ≈ 1:8:53 划分，并在每次开池时随机抽取本期 UP。
+/// 角色池：把名单按 五星:四星:三星 ≈ 1:1:1 三等分，并在每次开池时随机抽取本期 UP。
 /// 完全对应原网页 js.js 里的 createStarPools / pickUPs / 随机 UP 那一段。
 /// </summary>
 public sealed class CharacterPool
 {
     // 权重 [五星, 四星, 三星]
-    private static readonly int[] StarPoolWeights = [1, 8, 53];
-    private static readonly int[] MinimumCounts = [1, 3, 0];
+    private static readonly int[] StarPoolWeights = [1, 1, 1];
     private const int FourStarUPMax = 3;
 
     public List<Character> FiveStars { get; } = [];
@@ -58,24 +57,15 @@ public sealed class CharacterPool
         int remaining = total - counts.Sum();
 
         remainders.Sort((l, r) => r.Remainder.CompareTo(l.Remainder));
+
+        // 一星到三星权重相同，余数会「永远补给第一个池」。
+        // 这里从随机位置开始分，保证多出来的那几个人落在哪个星级是随机的。
+        int startOffset = remainders.Count > 0
+            ? System.Random.Shared.Next(remainders.Count)
+            : 0;
         for (int i = 0; i < remaining && remainders.Count > 0; i++)
         {
-            counts[remainders[i % remainders.Count].Index]++;
-        }
-
-        for (int i = 0; i < MinimumCounts.Length; i++)
-        {
-            while (counts[i] < MinimumCounts[i] && counts.Sum() <= total)
-            {
-                int donor = -1;
-                for (int c = 0; c < counts.Length; c++)
-                {
-                    if (c != i && counts[c] > MinimumCounts[c]) { donor = c; break; }
-                }
-                if (donor < 0) break;
-                counts[donor]--;
-                counts[i]++;
-            }
+            counts[remainders[(startOffset + i) % remainders.Count].Index]++;
         }
 
         // 注意：Character 的星级是创建时写死的，分配到这里必须按池重建对象，

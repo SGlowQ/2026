@@ -121,7 +121,6 @@
                             Content="应用名单" />
                         <Button Click="Import_Click" Content="导入 TXT…" />
                         <Button Click="ExportTxt_Click" Content="导出 TXT…" />
-                        <Button Click="GroupSplit_Click" Content="随机分组…" />
                         <TextBlock
                             x:Name="NameCountText"
                             VerticalAlignment="Center"

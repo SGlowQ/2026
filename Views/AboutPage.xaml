@@ -295,7 +295,7 @@
                             <TextBlock
                                 Style="{StaticResource BodyStyle}"
                                 TextWrapping="Wrap"
-                                Text="【名单】粘贴或导入 TXT（一行一个名字，至少 10 个），应用后自动去空行、去重、按名字排序，并重新划分为五星 / 四星 / 三星角色池、随机选本期 UP。支持多个分组（如「第一组」「第二组」）随时切换，可导入导出 TXT。还能把名单随机分成 2–50 组，结果可一键复制。" />
+                                Text="【名单】粘贴或导入 TXT（一行一个名字，至少 10 个），应用后自动去空行、去重、按名字排序，并重新划分为五星 / 四星 / 三星角色池、随机选本期 UP。支持多个分组（如「第一组」「第二组」）随时切换，可导入导出 TXT。" />
                             <TextBlock
                                 Style="{StaticResource BodyStyle}"
                                 TextWrapping="Wrap"
