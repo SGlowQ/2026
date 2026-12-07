@@ -435,7 +435,10 @@ private void OnAutoContinueTick(object? sender, object e)
 
     private void ShowTenPullSequence(List<DrawResult> results, int index)
     {
+        // 十连只在最后一张播报：语音媒体播放器是单例，逐张播会互相打断，
+        // 十条里实际只听得清最后一句，还容易把前面的字吞掉。
         ShowResultCard(results[index], isTenPull: true, index: index, total: results.Count,
+            speak: index == results.Count - 1,
             onContinue: () =>
             {
                 if (index < results.Count - 1)
