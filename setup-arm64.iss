@@ -36,7 +36,7 @@ LicenseFile=LICENSE-中文.txt
 
 ; 输出
 OutputDir=安装包输出
-OutputBaseFilename=祈愿与倒计时_{#MyAppVersion}_安装包_ARM64
+OutputBaseFilename=WishCountdown_{#MyAppVersion}_setup_ARM64
 SetupIconFile=Assets\AppIcon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2/max

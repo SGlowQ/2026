@@ -17,6 +17,9 @@
     <!-- 按 Platform 自动选架构；命令行传 -r 时以命令行为准 -->
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <!-- 打包 msixbundle 时 MSBuild 会分别构建两个架构，
+         必须把两个 RID 都写进还原清单，否则嵌套构建会报 NETSDK1047。 -->
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
     <UseWinUI>true</UseWinUI>
     <EnableMsixTooling>true</EnableMsixTooling>
     <WindowsPackageType>MSIX</WindowsPackageType>
