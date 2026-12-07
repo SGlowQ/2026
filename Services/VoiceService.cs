@@ -26,7 +26,9 @@ public static class VoiceService
             if (string.IsNullOrWhiteSpace(text)) return;
 
             _synth ??= new SpeechSynthesizer();
-            _player ??= new MediaPlayer();
+            // AutoPlay 默认是 true：设完 Source 就立刻开播，根本等不到 MediaOpened，
+            // 所以必须关掉，由我们等设备就绪后手动 Play()。
+            _player ??= new MediaPlayer { AutoPlay = false };
 
             // 1) 开头垫 150ms 静音：耳机 / 蓝牙耳机的音频端点唤醒有延迟，
             //    不垫的话第一句的头一个字会被直接吞掉（「三星」变成「星」）。
