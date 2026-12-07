@@ -26,10 +26,11 @@
     <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
     <AppxTestCertificate>true</AppxTestCertificate>
     <AppxBundle>Never</AppxBundle>
-    <!-- 注意：不要设置 <AppxDefaultResourceQualifiers>Language=zh-CN</AppxDefaultResourceQualifiers>。
-         那会让资源索引里所有条目都带上语言限定符，缺少「默认/无语言」候选，
-         安装时报 0x80073CF6（内层 0x80073B0C：ResourceMap 没有默认资源）。
-         清空后由 MakePri 使用通用默认值，配合清单里的 <Resource Language="zh-CN"/>。 -->
+    <!-- 与清单里的 <Resource Language="zh-CN"/> 保持一致。
+         注意：不要设置 <AppxDefaultResourceQualifiers>Language=zh-CN</AppxDefaultResourceQualifiers>，
+         它会让资源索引里所有条目都带语言限定符、缺少「默认/无语言」候选，
+         安装时报 0x80073CF6（内层 0x80073B0C：ResourceMap 没有默认资源）。 -->
+    <DefaultLanguage>zh-CN</DefaultLanguage>
     <!-- 不生成符号包（.appxsym）：生成它需要 VS 的 mspdbcmf.exe，
          命令行环境里没有这个工具，会导致 MSB6011 报错并连带 StoreUpload 容器打包失败。
          上架商店不需要符号包，关掉即可。 -->
@@ -37,10 +38,10 @@
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>2.2.1.0</Version>
+    <Version>2.2.2.0</Version>
     <Product>祈愿与倒计时</Product>
     <Company>星梦捕光</Company>
-    <FileVersion>2.2.1.0</FileVersion>
+    <FileVersion>2.2.2.0</FileVersion>
     <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
     <InvariantGlobalization>false</InvariantGlobalization>
     <PublishReadyToRun>false</PublishReadyToRun>
