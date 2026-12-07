@@ -2,7 +2,7 @@
 ; 用 Inno Setup 6 编译：ISCC.exe setup.iss
 
 #define MyAppName "祈愿与倒计时"
-#define MyAppVersion "2.2.0.0"
+#define MyAppVersion "2.2.1.0"
 #define MyAppPublisher "Sglowq"
 #define MyAppExeName "WishCountdown.exe"
 #define MyAppURL "https://github.com/SGlowQ/2026"

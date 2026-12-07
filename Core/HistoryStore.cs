@@ -124,7 +124,7 @@ public sealed class HistoryStore
 
     /// <summary>
     /// 全部名字的点名统计：被点次数 + 最后一次被点的时间。
-    /// 覆盖率、冷宫榜、公平调度都用它。
+    /// 覆盖率、冷宫榜都用它。
     /// </summary>
     public Dictionary<string, NamePickStat> NameStatistics()
     {

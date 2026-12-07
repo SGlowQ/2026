@@ -30,12 +30,6 @@ public sealed class AppSettings
     /// <summary>网络时间：是否允许联网校准北京时间。</summary>
     public bool TimeSyncEnabled { get; set; } = true;
 
-    /// <summary>只抽还没被点到过的名字（保证全班都被点到）。</summary>
-    public bool OnlyNewNames { get; set; }
-
-    /// <summary>公平调度：被点次数越多的人越不容易再被抽中。</summary>
-    public bool FairPickEnabled { get; set; } = true;
-
     /// <summary>抽卡结果语音播报。</summary>
     public bool VoiceEnabled { get; set; }
 

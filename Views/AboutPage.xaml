@@ -89,26 +89,6 @@
                         </Grid>
                         <Grid Height="52" Padding="16,0">
                             <StackPanel VerticalAlignment="Center" Spacing="1">
-                                <TextBlock Style="{StaticResource BodyStyle}" Text="只抽新人" />
-                                <TextBlock
-                                    FontSize="12"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Text="只从还没被点到过的人里抽，保证全班都点到" />
-                            </StackPanel>
-                            <ToggleSwitch x:Name="OnlyNewSwitch" HorizontalAlignment="Right" Toggled="OnlyNewSwitch_Toggled" />
-                        </Grid>
-                        <Grid Height="52" Padding="16,0">
-                            <StackPanel VerticalAlignment="Center" Spacing="1">
-                                <TextBlock Style="{StaticResource BodyStyle}" Text="公平调度" />
-                                <TextBlock
-                                    FontSize="12"
-                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                    Text="被点次数越多的人越不容易再被抽中" />
-                            </StackPanel>
-                            <ToggleSwitch x:Name="FairPickSwitch" HorizontalAlignment="Right" Toggled="FairPickSwitch_Toggled" />
-                        </Grid>
-                        <Grid Height="52" Padding="16,0">
-                            <StackPanel VerticalAlignment="Center" Spacing="1">
                                 <TextBlock Style="{StaticResource BodyStyle}" Text="语音播报" />
                                 <TextBlock
                                     FontSize="12"

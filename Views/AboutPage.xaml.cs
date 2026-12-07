@@ -31,8 +31,6 @@ public sealed partial class AboutPage : Page
         VersionText.Text = "版本 " + (Environment.ProcessPath is { } p ? FileVersionInfo.GetVersionInfo(p).FileVersion : "2.0.0");
         QuoteSwitch.IsOn = HostApp.Settings.QuoteEnabled;
         TimeSwitch.IsOn = HostApp.Settings.TimeSyncEnabled;
-        OnlyNewSwitch.IsOn = HostApp.Settings.OnlyNewNames;
-        FairPickSwitch.IsOn = HostApp.Settings.FairPickEnabled;
         VoiceSwitch.IsOn = HostApp.Settings.VoiceEnabled;
         ThemeCombo.SelectedIndex = Math.Clamp(HostApp.Settings.ThemeMode, 0, 2);
         DataPathText.Text = AppSettings.SettingsDirectory;
@@ -326,21 +324,6 @@ public sealed partial class AboutPage : Page
         HostApp.Settings.VoiceEnabled = VoiceSwitch.IsOn;
         HostApp.Settings.Save();
         Host.ShowToast(VoiceSwitch.IsOn ? "已开启语音播报" : "已关闭语音播报");
-    }
-    private void OnlyNewSwitch_Toggled(object sender, RoutedEventArgs e)
-    {
-        if (HostApp.Settings.OnlyNewNames == OnlyNewSwitch.IsOn) return;
-        HostApp.Settings.OnlyNewNames = OnlyNewSwitch.IsOn;
-        HostApp.Settings.Save();
-        Host.ShowToast(OnlyNewSwitch.IsOn ? "只抽没被点到过的人" : "已关闭「只抽新人」");
-    }
-
-    private void FairPickSwitch_Toggled(object sender, RoutedEventArgs e)
-    {
-        if (HostApp.Settings.FairPickEnabled == FairPickSwitch.IsOn) return;
-        HostApp.Settings.FairPickEnabled = FairPickSwitch.IsOn;
-        HostApp.Settings.Save();
-        Host.ShowToast(FairPickSwitch.IsOn ? "已开启公平调度" : "已关闭公平调度，改为纯随机");
     }
     private void QuoteSwitch_Toggled(object sender, RoutedEventArgs e)
     {

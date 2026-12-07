@@ -20,54 +20,6 @@ public sealed class GachaEngine(HistoryStore store)
     public PityState Pity => store.Pity;
 
     /// <summary>
-    /// 从候选里挑一个名字：
-    /// 1）开了「只抽新人」时，优先只在没被点到过的人里抽；
-    /// 2）开了「公平调度」时，按 1/(1+已点次数) 加权，被点少的更容易中。
-    /// 两个开关都关掉就是纯随机。
-    /// </summary>
-    private Character PickFair(List<Character> candidates, Random random)
-    {
-        if (candidates.Count == 1) return candidates[0];
-
-        var settings = WishWinUI.App.Instance.Settings;
-        var stats = store.NameStatistics();
-
-        var pool = candidates;
-
-        // 只抽新人
-        if (settings.OnlyNewNames)
-        {
-            var fresh = candidates.Where(c => !stats.ContainsKey(c.Name)).ToList();
-            if (fresh.Count > 0) pool = fresh;   // 全是老人时退回全体，避免抽不出来
-        }
-
-        // 纯随机
-        if (!settings.FairPickEnabled)
-        {
-            return pool[random.Next(pool.Count)];
-        }
-
-        // 公平加权
-        double total = 0;
-        var weights = new double[pool.Count];
-        for (int i = 0; i < pool.Count; i++)
-        {
-            stats.TryGetValue(pool[i].Name, out var stat);
-            weights[i] = 1.0 / (1 + (stat?.Count ?? 0));
-            total += weights[i];
-        }
-        if (total <= 0) return pool[random.Next(pool.Count)];
-
-        double roll = random.NextDouble() * total;
-        for (int i = 0; i < pool.Count; i++)
-        {
-            roll -= weights[i];
-            if (roll <= 0) return pool[i];
-        }
-        return pool[^1];
-    }
-
-    /// <summary>
     /// 五星概率表：73 抽及以前固定 0.6%，74 抽起每抽 +6%，90 抽硬保底。
     /// 与网页版 js.js 的 getFiveStarChance 表完全一致（74=6.6% → 89=96.6% → 90=100%）。
     /// </summary>
@@ -226,7 +178,7 @@ public sealed class GachaEngine(HistoryStore store)
                         var candidates = Pool.FiveStars.Where(c => c != Pool.FiveStarUP).ToList();
                         if (candidates.Count > 0)
                         {
-                            winner = PickFair(candidates, random);
+                            winner = candidates[random.Next(candidates.Count)];
                             isUP = false;
                             // 歪了：激活大保底
                             pity.IsGuaranteed5StarUP = true;
@@ -264,7 +216,7 @@ public sealed class GachaEngine(HistoryStore store)
                 var candidates = Pool.FourStars.Where(c => !upList.Contains(c)).ToList();
                 if (candidates.Count > 0)
                 {
-                    winner = PickFair(candidates, random);
+                    winner = candidates[random.Next(candidates.Count)];
                     isUP = false;
                     pity.IsGuaranteed4StarUP= true;
                 }
@@ -279,7 +231,7 @@ public sealed class GachaEngine(HistoryStore store)
         {
             // 三星：优先从三星池抽，三星池空了就从全体名单里抽
             var candidates = Pool.ThreeStars.Count > 0 ? Pool.ThreeStars : Pool.All;
-            winner = PickFair(candidates, random);
+            winner = candidates[random.Next(candidates.Count)];
         }
 
         // 理论上前面每个分支都会赋值；兜底防止名单异常导致 winner 为空
